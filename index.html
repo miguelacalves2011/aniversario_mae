@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -5,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Para a Mamã ❤️</title>
+
+<!-- Configuração PWA -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13000c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 * {
@@ -15,6 +24,7 @@
 
 body {
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -23,7 +33,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* CONTAINER */
 .container {
     position: relative;
     width: min(94vw, 650px);
@@ -34,7 +43,6 @@ body {
     text-align: center;
 }
 
-/* CORAÇÃO */
 .coracao {
     position: absolute;
     width: 125%;
@@ -52,7 +60,6 @@ body {
     stroke-width: 9;
 }
 
-/* MENSAGEM */
 .mensagem {
     position: relative;
     z-index: 2;
@@ -68,14 +75,12 @@ body {
     animation: brilhar 1.5s infinite alternate;
 }
 
-/* SUBTÍTULO */
 .subtitulo {
     margin-top: 20px;
     color: white;
     font-size: clamp(11px, 2vw, 17px);
 }
 
-/* ESTRELAS */
 .estrela {
     position: absolute;
     color: white;
@@ -87,7 +92,6 @@ body {
     animation: estrela 1s infinite alternate;
 }
 
-/* ANIMAÇÕES */
 @keyframes pulsar {
     from { transform: scale(0.96); }
     to { transform: scale(1.04); }
@@ -117,7 +121,6 @@ body {
 <body>
 <div class="container">
 
-    <!-- CORAÇÃO GIGANTE -->
     <svg class="coracao" viewBox="0 0 512 460" aria-hidden="true">
         <path d="
         M256 430
@@ -130,7 +133,6 @@ body {
         "/>
     </svg>
 
-    <!-- MENSAGEM -->
     <div class="mensagem">
         AMO - TE<br>
         MUITO<br>
@@ -142,7 +144,6 @@ body {
     </div>
 </div>
 
-<!-- CRIAR 60 ESTRELINHAS -->
 <script>
 for (let i = 0; i < 60; i++) {
     const estrela = document.createElement("div");
@@ -155,6 +156,15 @@ for (let i = 0; i < 60; i++) {
     estrela.style.animationDuration = (0.5 + Math.random() * 2) + "s";
     document.body.appendChild(estrela);
 }
+
+// Registar Service Worker
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.error("Erro PWA:", error));
+    });
+}
 </script>
+
 </body>
 </html>
