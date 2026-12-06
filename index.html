@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para a Mamã ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #650020, #13000c);
+    font-family: Arial, sans-serif;
+}
+
+/* CONTAINER */
+.container {
+    position: relative;
+    width: min(94vw, 650px);
+    height: min(85vh, 580px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* CORAÇÃO */
+.coracao {
+    position: absolute;
+    width: 125%;
+    height: 150%;
+    overflow: visible;
+    animation: pulsar 1.2s infinite alternate;
+    filter:
+        drop-shadow(0 0 15px red)
+        drop-shadow(0 0 30px #ff1744);
+}
+
+.coracao path {
+    fill: rgba(255, 0, 60, 0.02);
+    stroke: #ff1744;
+    stroke-width: 9;
+}
+
+/* MENSAGEM */
+.mensagem {
+    position: relative;
+    z-index: 2;
+    width: 72%;
+    color: #ff1744;
+    font-size: clamp(32px, 8vw, 75px);
+    font-weight: 1000;
+    line-height: 1.25;
+    text-shadow:
+        0 0 10px red,
+        0 0 25px #ff1744,
+        0 0 40px pink;
+    animation: brilhar 1.5s infinite alternate;
+}
+
+/* SUBTÍTULO */
+.subtitulo {
+    margin-top: 20px;
+    color: white;
+    font-size: clamp(11px, 2vw, 17px);
+}
+
+/* ESTRELAS */
+.estrela {
+    position: absolute;
+    color: white;
+    z-index: 3;
+    pointer-events: none;
+    text-shadow:
+        0 0 15px white,
+        0 0 25px pink;
+    animation: estrela 1s infinite alternate;
+}
+
+/* ANIMAÇÕES */
+@keyframes pulsar {
+    from { transform: scale(0.96); }
+    to { transform: scale(1.04); }
+}
+
+@keyframes brilhar {
+    from { opacity: 0.75; }
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes estrela {
+    from {
+        opacity: 0.1;
+        transform: scale(0.5) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5) rotate(180deg);
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- CORAÇÃO GIGANTE -->
+    <svg class="coracao" viewBox="0 0 512 460" aria-hidden="true">
+        <path d="
+        M256 430
+        C220 397 50 280 50 160
+        C50 80 110 35 180 35
+        C220 35 245 58 256 85
+        C267 58 292 35 332 35
+        C402 35 462 80 462 160
+        C462 280 292 397 256 430 Z
+        "/>
+    </svg>
+
+    <!-- MENSAGEM -->
+    <div class="mensagem">
+        AMO - TE<br>
+        MUITO<br>
+        MAMÃ ❤️
+
+        <div class="subtitulo">
+            És a melhor mãe do mundo! 💗
+        </div>
+    </div>
+</div>
+
+<!-- CRIAR 60 ESTRELINHAS -->
+<script>
+for (let i = 0; i < 60; i++) {
+    const estrela = document.createElement("div");
+    estrela.className = "estrela";
+    estrela.innerHTML = Math.random() > 0.5 ? "✦" : "✨";
+    estrela.style.left = Math.random() * 100 + "vw";
+    estrela.style.top = Math.random() * 100 + "vh";
+    estrela.style.fontSize = (10 + Math.random() * 25) + "px";
+    estrela.style.animationDelay = Math.random() * 2 + "s";
+    estrela.style.animationDuration = (0.5 + Math.random() * 2) + "s";
+    document.body.appendChild(estrela);
+}
+</script>
+</body>
+</html>
