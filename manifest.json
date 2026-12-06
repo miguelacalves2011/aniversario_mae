@@ -1,0 +1,18 @@
+
+{
+  "name": "Para a Mamã",
+  "short_name": "Mamã ❤️",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13000c",
+  "theme_color": "#13000c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
