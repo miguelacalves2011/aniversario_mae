@@ -1,0 +1,20 @@
+
+name: Ler README
+
+on:
+  push:
+    paths:
+      - 'README.md'
+
+jobs:
+  ler-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+
+      - name: Ler README
+        run: |
+          echo "Conteúdo do README:"
+          cat README.md
