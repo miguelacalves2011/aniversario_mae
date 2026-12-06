@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar ícones</title>
+<style>
+body {
+    background: #13000c;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px;
+}
+canvas {
+    width: 220px;
+    max-width: 80%;
+    margin: 20px;
+}
+button {
+    display: block;
+    margin: 15px auto;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #ff1744;
+    color: white;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>❤️ Ícones da aplicação</h2>
+
+<canvas id="icon"></canvas>
+
+<button onclick="guardar(192)">
+Descarregar icon-192.png
+</button>
+
+<button onclick="guardar(512)">
+Descarregar icon-512.png
+</button>
+
+<script>
+const canvas = document.getElementById("icon");
+const ctx = canvas.getContext("2d");
+
+function desenhar(tamanho) {
+    canvas.width = tamanho;
+    canvas.height = tamanho;
+
+    ctx.fillStyle = "#13000c";
+    ctx.fillRect(0, 0, tamanho, tamanho);
+
+    ctx.save();
+    ctx.translate(tamanho / 2, tamanho / 2);
+    ctx.scale(tamanho / 512, tamanho / 512);
+
+    ctx.shadowColor = "#ff1744";
+    ctx.shadowBlur = 30;
+
+    ctx.beginPath();
+    ctx.moveTo(256, 430);
+    ctx.bezierCurveTo(220,397,50,280,50,160);
+    ctx.bezierCurveTo(50,80,110,35,180,35);
+    ctx.bezierCurveTo(220,35,245,58,256,85);
+    ctx.bezierCurveTo(267,58,292,35,332,35);
+    ctx.bezierCurveTo(402,35,462,80,462,160);
+    ctx.bezierCurveTo(462,280,292,397,256,430);
+    ctx.closePath();
+
+    ctx.fillStyle = "#ff1744";
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function guardar(tamanho) {
+    desenhar(tamanho);
+
+    const link = document.createElement("a");
+    link.download = `icon-${tamanho}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
+
+desenhar(512);
+</script>
+
+</body>
+</html>
